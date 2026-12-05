@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KVCOM Bangalore Family Picnic 2026 — Registration & Payment</title>
+  <title>KVSSB Bangalore Family Gathering 2026 — Registration & Payment</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -34,7 +34,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-amber-400/20 text-amber-200 border border-amber-300/30">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          KVCOM Bangalore · 2026
+          KVSSB Bangalore · 2026
         </span>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-emerald-100 border border-white/15">
           <i data-lucide="clock" class="w-3.5 h-3.5"></i>
@@ -43,7 +43,7 @@
       </div>
 
       <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-        Kalinga Vysya (KVCOM) Bangalore Family Picnic Registration
+        Kalinga Vysya (KVSSB) Bangalore Family Gathering Registration
       </h1>
       <p class="mt-2 text-emerald-100/90 text-sm sm:text-base max-w-2xl">
         Join us for a full day of community, games, and celebration with Breakfast, Lunch &amp; Hi-Tea included.
@@ -135,17 +135,27 @@
             </div>
           </div>
 
-          <div class="mt-4">
-            <label for="contactNumber" class="block text-sm font-medium text-slate-700 mb-1.5">
-              Contact Number <span class="text-rose-500">*</span>
-            </label>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400">+91</span>
-              <input type="tel" id="contactNumber" name="contactNumber" required maxlength="10" inputmode="numeric"
-                     placeholder="10-digit mobile number"
-                     class="w-full rounded-xl border border-slate-300 pl-12 pr-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactNumber" class="block text-sm font-medium text-slate-700 mb-1.5">
+                Contact Number <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400">+91</span>
+                <input type="tel" id="contactNumber" name="contactNumber" required maxlength="10" inputmode="numeric"
+                       placeholder="10-digit mobile number"
+                       class="w-full rounded-xl border border-slate-300 pl-12 pr-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+              </div>
+              <p id="errContactNumber" class="hidden text-xs text-rose-600 mt-1">Please enter a valid 10-digit mobile number.</p>
             </div>
-            <p id="errContactNumber" class="hidden text-xs text-rose-600 mt-1">Please enter a valid 10-digit mobile number.</p>
+            <div>
+              <label for="emailId" class="block text-sm font-medium text-slate-700 mb-1.5">
+                Email ID <span class="text-rose-500">*</span>
+              </label>
+              <input type="email" id="emailId" name="emailId" required placeholder="e.g., ramesh@gmail.com"
+                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+              <p id="errEmailId" class="hidden text-xs text-rose-600 mt-1">Please enter a valid email address.</p>
+            </div>
           </div>
         </div>
 
@@ -385,7 +395,7 @@
         </div>
         <h2 class="text-2xl font-extrabold text-slate-900">Registration Confirmed!</h2>
         <p class="text-sm text-slate-600 mt-1.5">
-          We have received your KVCOM Bangalore Picnic 2026 registration.
+          We have received your KVSSB Bangalore Family Gathering 2026 registration.
         </p>
         <div id="sheetConfigWarning" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs text-left">
           <strong>Setup Note:</strong> <code>APPS_SCRIPT_URL</code> is not set in this file yet, so this entry was not sent to Google Sheets.
@@ -394,7 +404,7 @@
         <div class="mt-6 text-left bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 space-y-2.5 text-sm">
           <div class="flex justify-between">
             <span class="text-slate-500">Registration ID</span>
-            <span id="confRegId" class="font-mono font-bold text-emerald-700">KVCOM-2026-0001</span>
+            <span id="confRegId" class="font-mono font-bold text-emerald-700">KVSSB-2026-0001</span>
           </div>
           <div class="flex justify-between">
             <span class="text-slate-500">Name</span>
@@ -403,6 +413,10 @@
           <div class="flex justify-between">
             <span class="text-slate-500">Mobile</span>
             <span id="confMobile" class="font-medium text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Email</span>
+            <span id="confEmail" class="font-medium text-slate-800">—</span>
           </div>
           <div class="flex justify-between">
             <span class="text-slate-500">Attendees</span>
@@ -433,9 +447,9 @@
 
   <script>
     const RATES = { adult: 1000, child: 500, kid: 0 };
-    const PAYEE_NAME = 'KVCOM Bangalore';
+    const PAYEE_NAME = 'KVSSB Bangalore';
     const PAYEE_UPI = '8897118289@hdfc';
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNQWsKfHNN52bBrqCRpTgK2CFDTf3zoyIhiwIoTq-f9K6rWXYFJC9OLECGdUHV1Vlj/exec';
+    const APPS_SCRIPT_URL = ''; // Paste your deployed Google Apps Script Web App URL here
     let timerInterval = null;
     let remainingSeconds = 300;
 
@@ -500,6 +514,7 @@
       const firstName = document.getElementById('firstName').value.trim();
       const lastName = document.getElementById('lastName').value.trim();
       const contact = document.getElementById('contactNumber').value.trim();
+      const email = document.getElementById('emailId').value.trim();
       const totals = calculateTotals();
 
       document.getElementById('errFirstName').classList.toggle('hidden', firstName.length > 0);
@@ -512,10 +527,14 @@
       document.getElementById('errContactNumber').classList.toggle('hidden', phoneOk);
       if (!phoneOk) valid = false;
 
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      document.getElementById('errEmailId').classList.toggle('hidden', emailOk);
+      if (!emailOk) valid = false;
+
       document.getElementById('errAttendees').classList.toggle('hidden', totals.totalPeople > 0);
       if (totals.totalPeople <= 0) valid = false;
 
-      return valid ? { firstName, lastName, contact, ...totals } : null;
+      return valid ? { firstName, lastName, contact, email, ...totals } : null;
     }
 
     function setActiveStep(step) {
@@ -546,7 +565,7 @@
     function renderQRCode(amount) {
       const container = document.getElementById('qrContainer');
       container.innerHTML = '';
-      const upiUri = `upi://pay?pa=${encodeURIComponent(PAYEE_UPI)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('KVCOM Bangalore Picnic 2026')}`;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(PAYEE_UPI)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('KVSSB Bangalore Family Gathering 2026')}`;
       if (typeof window.QRCode === 'function') {
         new window.QRCode(container, {
           text: upiUri,
@@ -623,7 +642,7 @@
         clearInterval(timerInterval);
         timerInterval = null;
       }
-      const code = 'KVCOM-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const code = 'KVSSB-2026-' + Math.floor(1000 + Math.random() * 9000);
       const status = data.totalAmount === 0 ? 'Verified' : 'Pending Verification';
 
       const sent = await submitToGoogleSheet({
@@ -631,6 +650,7 @@
         firstName: data.firstName,
         lastName: data.lastName,
         contact: data.contact,
+        email: data.email,
         adults: data.adults,
         children: data.children,
         kids: data.kids,
@@ -646,6 +666,7 @@
       document.getElementById('confRegId').textContent = code;
       document.getElementById('confName').textContent = `${data.firstName} ${data.lastName}`;
       document.getElementById('confMobile').textContent = `+91 ${data.contact}`;
+      document.getElementById('confEmail').textContent = data.email;
       document.getElementById('confAttendees').textContent = `${data.adults} Adults, ${data.children} Children (5–10), ${data.kids} Kids (<5)`;
       document.getElementById('confUtr').textContent = utr || 'N/A (Free)';
       const statusEl = document.getElementById('confStatus');
@@ -755,7 +776,7 @@
 
         const link = document.createElement('a');
         link.href = out.toDataURL('image/png');
-        link.download = 'kvcom-picnic-upi-qr.png';
+        link.download = 'kvssb-gathering-upi-qr.png';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
