@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KVCOM Bangalore Family Picnic 2026 — Registration & Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1.15rem;
+      appearance: none;
+    }
+    #qrContainer img, #qrContainer canvas {
+      margin: 0 auto;
+      border-radius: 0.75rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+  <!-- Top Hero Header -->
+  <header class="bg-gradient-to-br from-emerald-800 via-teal-800 to-emerald-950 text-white shadow-lg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-amber-400/20 text-amber-200 border border-amber-300/30">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          KVCOM Bangalore · 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-emerald-100 border border-white/15">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          Closes 9 Dec 2026, 11:00 PM
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+        Kalinga Vysya (KVCOM) Bangalore Family Picnic Registration
+      </h1>
+      <p class="mt-2 text-emerald-100/90 text-sm sm:text-base max-w-2xl">
+        Join us for a full day of community, games, and celebration with Breakfast, Lunch &amp; Hi-Tea included.
+      </p>
+
+      <!-- Event Quick Facts -->
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="flex items-start gap-2.5 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 border border-white/10">
+          <i data-lucide="calendar" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-white">Sunday, 13 Dec 2026</div>
+            <div class="text-emerald-100/80 text-xs">09:00 AM – 05:00 PM</div>
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/un5rc4H8owHE7hNV9" target="_blank" rel="noopener noreferrer"
+           class="flex items-start gap-2.5 bg-white/10 hover:bg-white/15 transition backdrop-blur-sm rounded-xl px-3.5 py-2.5 border border-white/10">
+          <i data-lucide="map-pin" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-white flex items-center gap-1">
+              Ruppi's Resort
+              <i data-lucide="external-link" class="w-3 h-3 opacity-80"></i>
+            </div>
+            <div class="text-emerald-100/80 text-xs">Off Mysore Rd, Bengaluru</div>
+          </div>
+        </a>
+        <div class="flex items-start gap-2.5 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 border border-white/10">
+          <i data-lucide="indian-rupee" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+          <div>
+            <div class="font-semibold text-white">₹1,000 Adult · ₹500 Child</div>
+            <div class="text-emerald-100/80 text-xs">Kids under 5 yrs: Free</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Stepper -->
+    <nav aria-label="Registration Steps" class="mb-6">
+      <ol class="flex items-center justify-between bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200/80">
+        <li id="stepIndicator1" class="flex items-center gap-2.5 text-sm font-semibold text-emerald-700">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-600 text-white">1</span>
+          <span class="hidden sm:inline">Attendee Details</span>
+          <span class="sm:hidden">Details</span>
+        </li>
+        <div class="flex-1 h-0.5 mx-3 bg-slate-200" id="stepLine1"></div>
+        <li id="stepIndicator2" class="flex items-center gap-2.5 text-sm font-medium text-slate-400">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200 text-slate-600">2</span>
+          <span class="hidden sm:inline">Dynamic Payment</span>
+          <span class="sm:hidden">Payment</span>
+        </li>
+        <div class="flex-1 h-0.5 mx-3 bg-slate-200" id="stepLine2"></div>
+        <li id="stepIndicator3" class="flex items-center gap-2.5 text-sm font-medium text-slate-400">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200 text-slate-600">3</span>
+          <span class="hidden sm:inline">Confirmed</span>
+          <span class="sm:hidden">Done</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- STEP 1: FORM + LIVE AUTO-CALCULATOR -->
+    <section id="step1View" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <form id="registrationForm" novalidate class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 space-y-6">
+        <!-- Personal Info -->
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="user-check" class="w-5 h-5 text-emerald-600"></i>
+            Primary Contact Details
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Your data is used only for event coordination and will not be shared.</p>
+
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="firstName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                First Name <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="firstName" name="firstName" required placeholder="e.g., Ramesh"
+                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+              <p id="errFirstName" class="hidden text-xs text-rose-600 mt-1">Please enter your first name.</p>
+            </div>
+            <div>
+              <label for="lastName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                Last Name <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="lastName" name="lastName" required placeholder="e.g., Kumar"
+                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+              <p id="errLastName" class="hidden text-xs text-rose-600 mt-1">Please enter your last name.</p>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label for="contactNumber" class="block text-sm font-medium text-slate-700 mb-1.5">
+              Contact Number <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400">+91</span>
+              <input type="tel" id="contactNumber" name="contactNumber" required maxlength="10" inputmode="numeric"
+                     placeholder="10-digit mobile number"
+                     class="w-full rounded-xl border border-slate-300 pl-12 pr-3.5 py-2.5 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+            </div>
+            <p id="errContactNumber" class="hidden text-xs text-rose-600 mt-1">Please enter a valid 10-digit mobile number.</p>
+          </div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <!-- Attendee Dropdowns -->
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="users" class="w-5 h-5 text-emerald-600"></i>
+            Attendee Count
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Select the number of attendees in each age group. Total contribution updates automatically.</p>
+
+          <div class="mt-4 space-y-4">
+            <!-- Adults > 10 -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <label for="adultsSelect" class="block text-sm font-semibold text-slate-800">
+                    Adults (Age &gt; 10 years)
+                  </label>
+                  <span class="inline-block mt-0.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-2 py-0.5">
+                    ₹1,000 per person
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="adultsSelect" class="w-full sm:w-44 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 pr-9 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"></select>
+                  <input type="number" id="adultsCustom" min="21" max="200" placeholder="Count"
+                         class="hidden w-24 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Children 5 to 10 -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <label for="childrenSelect" class="block text-sm font-semibold text-slate-800">
+                    Children (Age 5 to 10 years)
+                  </label>
+                  <span class="inline-block mt-0.5 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5">
+                    ₹500 per person
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="childrenSelect" class="w-full sm:w-44 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 pr-9 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"></select>
+                  <input type="number" id="childrenCustom" min="21" max="200" placeholder="Count"
+                         class="hidden w-24 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Kids < 5 -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <label for="kidsSelect" class="block text-sm font-semibold text-slate-800">
+                    Kids (Age &lt; 5 years)
+                  </label>
+                  <span class="inline-block mt-0.5 text-xs font-medium text-slate-600 bg-slate-200/70 rounded-md px-2 py-0.5">
+                    Free (₹0)
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="kidsSelect" class="w-full sm:w-44 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 pr-9 text-sm font-medium text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"></select>
+                  <input type="number" id="kidsCustom" min="21" max="200" placeholder="Count"
+                         class="hidden w-24 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="errAttendees" class="hidden text-xs text-rose-600 mt-2">Please select at least 1 attendee to proceed.</p>
+        </div>
+
+        <!-- Mobile Next Button -->
+        <div class="lg:hidden pt-2">
+          <button type="submit" id="mobileProceedBtn"
+                  class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+            <span>Proceed to Payment</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Auto-Calculation Summary Sidebar -->
+      <aside class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-slate-900">Contribution Summary</h3>
+          <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Auto-calculated</span>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Adults (&gt; 10 yrs) <span id="sumAdultsCount" class="font-semibold text-slate-800">× 0</span></span>
+            <span id="sumAdultsAmt" class="font-semibold text-slate-900">₹0</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Children (5–10 yrs) <span id="sumChildrenCount" class="font-semibold text-slate-800">× 0</span></span>
+            <span id="sumChildrenAmt" class="font-semibold text-slate-900">₹0</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Kids (&lt; 5 yrs) <span id="sumKidsCount" class="font-semibold text-slate-800">× 0</span></span>
+            <span class="font-semibold text-emerald-600">Free</span>
+          </div>
+        </div>
+
+        <div class="my-4 border-t border-dashed border-slate-200"></div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span>Total Attendees</span>
+          <span id="sumTotalPeople" class="font-semibold text-slate-700">0</span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm font-bold text-slate-900">Total Payable</span>
+          <span id="sumTotalAmount" class="text-2xl font-extrabold text-emerald-700">₹0</span>
+        </div>
+
+        <button type="button" id="desktopProceedBtn"
+                class="mt-5 w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+          <span id="proceedBtnText">Proceed to Payment</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </aside>
+    </section>
+
+    <!-- STEP 2: DYNAMIC QR PAYMENT + 5-MINUTE TIMER -->
+    <section id="step2View" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <!-- Timer Header Bar -->
+        <div id="timerBanner" class="bg-amber-50 border-b border-amber-200/80 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-amber-900 text-sm font-semibold">
+            <i data-lucide="timer" class="w-4 h-4 text-amber-600"></i>
+            <span>Complete payment within</span>
+            <span id="timerDisplay" class="font-mono text-base font-extrabold text-amber-700 bg-white px-2.5 py-0.5 rounded-lg border border-amber-300">05:00</span>
+          </div>
+          <span class="text-xs font-medium text-amber-700">5-min payment window</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100">
+          <div id="timerProgress" class="h-full bg-amber-500 transition-all duration-1000" style="width: 100%;"></div>
+        </div>
+
+        <div class="p-5 sm:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- QR Box -->
+            <div class="flex flex-col items-center justify-center p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div id="qrContainer" class="bg-white p-3 rounded-xl shadow-sm border border-slate-200/80"></div>
+              <p class="mt-3 text-xs font-medium text-slate-600 text-center">
+                Scan with PhonePe, GPay, Paytm, or any UPI app
+              </p>
+              <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                <i data-lucide="lock" class="w-3 h-3"></i>
+                Amount Locked: <span id="qrLockedAmount">₹0</span>
+              </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="space-y-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Non-Editable Amount</span>
+                <div id="payAmountBig" class="text-3xl font-extrabold text-slate-900 mt-0.5">₹0</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-slate-500">Attendee</span>
+                  <span id="payAttendeeName" class="font-semibold text-slate-900">—</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500">Headcount</span>
+                  <span id="payHeadcount" class="font-medium text-slate-700">—</span>
+                </div>
+              </div>
+
+              <!-- Expired State Notice -->
+              <div id="expiredNotice" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-2">
+                <div class="font-semibold flex items-center gap-1.5">
+                  <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i>
+                  Payment window expired (5 minutes elapsed).
+                </div>
+                <button type="button" id="restartTimerBtn"
+                        class="w-full py-2 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition">
+                  Restart 5-Minute Payment Session
+                </button>
+              </div>
+
+              <!-- UTR Entry & Submit -->
+              <div class="pt-1">
+                <label for="utrInput" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  UPI Reference / UTR Number <span class="text-rose-500">*</span>
+                </label>
+                <input type="text" id="utrInput" placeholder="Enter 12-digit UTR or Transaction ID"
+                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+                <p id="errUtr" class="hidden text-xs text-rose-600 mt-1">Please enter a valid UPI Reference / UTR (at least 12 characters).</p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div id="paymentActions" class="space-y-2.5 pt-1">
+                <button type="button" id="verifyPaymentBtn"
+                        class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Submit &amp; Complete Registration</span>
+                </button>
+                <button type="button" id="backToEditBtn"
+                        class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium text-sm flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  <span>Back to Edit Details</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: CONFIRMED PASS -->
+    <section id="step3View" class="hidden max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 text-center">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="check-circle" class="w-8 h-8"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Registration Confirmed!</h2>
+        <p class="text-sm text-slate-600 mt-1.5">
+          We have received your KVCOM Bangalore Picnic 2026 registration.
+        </p>
+
+        <div class="mt-6 text-left bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 space-y-2.5 text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Registration ID</span>
+            <span id="confRegId" class="font-mono font-bold text-emerald-700">KVCOM-2026-0001</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Name</span>
+            <span id="confName" class="font-semibold text-slate-900">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Mobile</span>
+            <span id="confMobile" class="font-medium text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Attendees</span>
+            <span id="confAttendees" class="font-medium text-slate-800">—</span>
+          </div>
+          <div class="border-t border-slate-200 my-2"></div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">UPI Reference / UTR</span>
+            <span id="confUtr" class="font-mono font-semibold text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Status</span>
+            <span id="confStatus" class="font-semibold text-amber-700">Pending Verification</span>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <span class="font-semibold text-slate-700">Total Paid</span>
+            <span id="confAmount" class="text-lg font-extrabold text-emerald-700">₹0</span>
+          </div>
+        </div>
+
+        <button type="button" id="registerAnotherBtn"
+                class="mt-6 w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+          Register Another Family
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const RATES = { adult: 1000, child: 500, kid: 0 };
+    const PAYEE_NAME = 'KVCOM Bangalore';
+    const PAYEE_UPI = '8897118289@hdfc';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNQWsKfHNN52bBrqCRpTgK2CFDTf3zoyIhiwIoTq-f9K6rWXYFJC9OLECGdUHV1Vlj/exec';
+    let timerInterval = null;
+    let remainingSeconds = 300;
+
+    function populateDropdown(selectId) {
+      const select = document.getElementById(selectId);
+      for (let i = 0; i <= 20; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = String(i);
+        select.appendChild(opt);
+      }
+      const moreOpt = document.createElement('option');
+      moreOpt.value = 'more';
+      moreOpt.textContent = 'More than 20';
+      select.appendChild(moreOpt);
+    }
+
+    function getCount(selectId, customId) {
+      const sel = document.getElementById(selectId);
+      const custom = document.getElementById(customId);
+      if (sel.value === 'more') {
+        custom.classList.remove('hidden');
+        const val = parseInt(custom.value, 10);
+        return Number.isFinite(val) && val > 20 ? val : 21;
+      }
+      custom.classList.add('hidden');
+      return parseInt(sel.value, 10) || 0;
+    }
+
+    function formatINR(amount) {
+      return '₹' + amount.toLocaleString('en-IN');
+    }
+
+    function calculateTotals() {
+      const adults = getCount('adultsSelect', 'adultsCustom');
+      const children = getCount('childrenSelect', 'childrenCustom');
+      const kids = getCount('kidsSelect', 'kidsCustom');
+
+      const adultsAmt = adults * RATES.adult;
+      const childrenAmt = children * RATES.child;
+      const totalPeople = adults + children + kids;
+      const totalAmount = adultsAmt + childrenAmt;
+
+      document.getElementById('sumAdultsCount').textContent = '× ' + adults;
+      document.getElementById('sumAdultsAmt').textContent = formatINR(adultsAmt);
+      document.getElementById('sumChildrenCount').textContent = '× ' + children;
+      document.getElementById('sumChildrenAmt').textContent = formatINR(childrenAmt);
+      document.getElementById('sumKidsCount').textContent = '× ' + kids;
+      document.getElementById('sumTotalPeople').textContent = String(totalPeople);
+      document.getElementById('sumTotalAmount').textContent = formatINR(totalAmount);
+
+      const btnText = totalPeople > 0 && totalAmount === 0
+        ? 'Complete Free Registration'
+        : 'Proceed to Payment';
+      document.getElementById('proceedBtnText').textContent = btnText;
+
+      return { adults, children, kids, totalPeople, totalAmount };
+    }
+
+    function validateStep1() {
+      let valid = true;
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const contact = document.getElementById('contactNumber').value.trim();
+      const totals = calculateTotals();
+
+      document.getElementById('errFirstName').classList.toggle('hidden', firstName.length > 0);
+      if (!firstName) valid = false;
+
+      document.getElementById('errLastName').classList.toggle('hidden', lastName.length > 0);
+      if (!lastName) valid = false;
+
+      const phoneOk = /^[6-9]\d{9}$/.test(contact);
+      document.getElementById('errContactNumber').classList.toggle('hidden', phoneOk);
+      if (!phoneOk) valid = false;
+
+      document.getElementById('errAttendees').classList.toggle('hidden', totals.totalPeople > 0);
+      if (totals.totalPeople <= 0) valid = false;
+
+      return valid ? { firstName, lastName, contact, ...totals } : null;
+    }
+
+    function setActiveStep(step) {
+      document.getElementById('step1View').classList.toggle('hidden', step !== 1);
+      document.getElementById('step2View').classList.toggle('hidden', step !== 2);
+      document.getElementById('step3View').classList.toggle('hidden', step !== 3);
+
+      const indicators = [1, 2, 3];
+      indicators.forEach((n) => {
+        const el = document.getElementById('stepIndicator' + n);
+        const badge = el.querySelector('span');
+        if (n < step) {
+          el.className = 'flex items-center gap-2.5 text-sm font-semibold text-emerald-700';
+          badge.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-100 text-emerald-700';
+        } else if (n === step) {
+          el.className = 'flex items-center gap-2.5 text-sm font-semibold text-emerald-700';
+          badge.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-600 text-white';
+        } else {
+          el.className = 'flex items-center gap-2.5 text-sm font-medium text-slate-400';
+          badge.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200 text-slate-600';
+        }
+      });
+      document.getElementById('stepLine1').className = step > 1 ? 'flex-1 h-0.5 mx-3 bg-emerald-500' : 'flex-1 h-0.5 mx-3 bg-slate-200';
+      document.getElementById('stepLine2').className = step > 2 ? 'flex-1 h-0.5 mx-3 bg-emerald-500' : 'flex-1 h-0.5 mx-3 bg-slate-200';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQRCode(amount) {
+      const container = document.getElementById('qrContainer');
+      container.innerHTML = '';
+      const upiUri = `upi://pay?pa=${encodeURIComponent(PAYEE_UPI)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('KVCOM Bangalore Picnic 2026')}`;
+      if (typeof window.QRCode === 'function') {
+        new window.QRCode(container, {
+          text: upiUri,
+          width: 192,
+          height: 192,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.H
+        });
+      } else {
+        const fallback = document.createElement('div');
+        fallback.className = 'w-48 h-48 flex flex-col items-center justify-center text-center p-3 text-xs text-slate-600 bg-slate-100 rounded-lg';
+        fallback.textContent = 'UPI QR: ' + PAYEE_UPI + ' · ' + formatINR(amount);
+        container.appendChild(fallback);
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      remainingSeconds = 300;
+      document.getElementById('expiredNotice').classList.add('hidden');
+      document.getElementById('verifyPaymentBtn').disabled = false;
+      document.getElementById('verifyPaymentBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('expiredNotice').classList.remove('hidden');
+          document.getElementById('verifyPaymentBtn').disabled = true;
+          document.getElementById('verifyPaymentBtn').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+      const pct = Math.max(0, (remainingSeconds / 300) * 100);
+      const bar = document.getElementById('timerProgress');
+      bar.style.width = pct + '%';
+      bar.className = remainingSeconds <= 60
+        ? 'h-full bg-rose-500 transition-all duration-1000'
+        : 'h-full bg-amber-500 transition-all duration-1000';
+    }
+
+    async function submitToGoogleSheet(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error('Sheet submission error:', err);
+      }
+    }
+
+    async function showConfirmation(data, utr) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      const code = 'KVCOM-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const status = data.totalAmount === 0 ? 'Verified' : 'Pending Verification';
+
+      await submitToGoogleSheet({
+        regId: code,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        contact: data.contact,
+        adults: data.adults,
+        children: data.children,
+        kids: data.kids,
+        totalPeople: data.totalPeople,
+        totalAmount: data.totalAmount,
+        utr: utr || 'FREE',
+        status
+      });
+
+      document.getElementById('confRegId').textContent = code;
+      document.getElementById('confName').textContent = `${data.firstName} ${data.lastName}`;
+      document.getElementById('confMobile').textContent = `+91 ${data.contact}`;
+      document.getElementById('confAttendees').textContent = `${data.adults} Adults, ${data.children} Children (5–10), ${data.kids} Kids (<5)`;
+      document.getElementById('confUtr').textContent = utr || 'N/A (Free)';
+      const statusEl = document.getElementById('confStatus');
+      statusEl.textContent = status;
+      statusEl.className = status === 'Verified'
+        ? 'font-semibold text-emerald-700'
+        : 'font-semibold text-amber-700';
+      document.getElementById('confAmount').textContent = data.totalAmount === 0 ? 'Free (₹0)' : formatINR(data.totalAmount);
+      setActiveStep(3);
+    }
+
+    let currentSubmission = null;
+
+    function handleProceed() {
+      const data = validateStep1();
+      if (!data) return;
+      currentSubmission = data;
+
+      if (data.totalAmount === 0) {
+        showConfirmation(data, 'FREE');
+        return;
+      }
+      document.getElementById('utrInput').value = '';
+      document.getElementById('errUtr').classList.add('hidden');
+
+      document.getElementById('qrLockedAmount').textContent = formatINR(data.totalAmount);
+      document.getElementById('payAmountBig').textContent = formatINR(data.totalAmount);
+      document.getElementById('payAttendeeName').textContent = `${data.firstName} ${data.lastName}`;
+      document.getElementById('payHeadcount').textContent = `${data.totalPeople} total (${data.adults}A · ${data.children}C · ${data.kids}K)`;
+
+      renderQRCode(data.totalAmount);
+      setActiveStep(2);
+      startTimer();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateDropdown('adultsSelect');
+      populateDropdown('childrenSelect');
+      populateDropdown('kidsSelect');
+      // Default to 1 adult so the calculator immediately demonstrates live pricing
+      document.getElementById('adultsSelect').value = '1';
+      calculateTotals();
+
+      ['adultsSelect', 'childrenSelect', 'kidsSelect', 'adultsCustom', 'childrenCustom', 'kidsCustom'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('change', calculateTotals);
+        el.addEventListener('input', calculateTotals);
+      });
+
+      document.getElementById('contactNumber').addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+      });
+
+      document.getElementById('registrationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleProceed();
+      });
+      document.getElementById('desktopProceedBtn').addEventListener('click', handleProceed);
+
+      document.getElementById('backToEditBtn').addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        setActiveStep(1);
+      });
+
+      document.getElementById('restartTimerBtn').addEventListener('click', () => {
+        if (currentSubmission) {
+          renderQRCode(currentSubmission.totalAmount);
+          startTimer();
+        }
+      });
+
+      document.getElementById('verifyPaymentBtn').addEventListener('click', () => {
+        if (!currentSubmission) return;
+        const utr = document.getElementById('utrInput').value.trim();
+        const utrValid = /^[A-Za-z0-9_-]{12,}$/.test(utr);
+        document.getElementById('errUtr').classList.toggle('hidden', utrValid);
+        if (!utrValid) return;
+        showConfirmation(currentSubmission, utr);
+      });
+
+      document.getElementById('registerAnotherBtn').addEventListener('click', () => {
+        document.getElementById('registrationForm').reset();
+        document.getElementById('adultsSelect').value = '1';
+        calculateTotals();
+        setActiveStep(1);
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
