@@ -300,32 +300,21 @@
                 Amount Locked: <span id="qrLockedAmount">₹0</span>
               </div>
 
-              <!-- Mobile UPI Deep Links -->
+              <!-- Mobile-Friendly QR Save & Copy UPI ID -->
               <div class="w-full mt-4 pt-3.5 border-t border-slate-200/80 space-y-2">
-                <a id="upiIntentBtn" href="upi://pay"
-                   class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                  <i data-lucide="smartphone" class="w-4 h-4"></i>
-                  <span>Open Any UPI App to Pay</span>
-                </a>
-                <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
-                  <a id="gpayBtn" href="tez://upi/pay"
-                     class="py-1.5 px-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-center transition">
-                    GPay
-                  </a>
-                  <a id="phonepeBtn" href="phonepe://pay"
-                     class="py-1.5 px-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-center transition">
-                    PhonePe
-                  </a>
-                  <a id="paytmBtn" href="paytmmp://pay"
-                     class="py-1.5 px-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-center transition">
-                    Paytm
-                  </a>
-                </div>
+                <button type="button" id="downloadQrBtn"
+                        class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Save QR Image (Scan from Gallery)</span>
+                </button>
                 <button type="button" id="copyUpiBtn"
-                        class="w-full py-1.5 px-2 rounded-lg text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 flex items-center justify-center gap-1 transition">
-                  <i data-lucide="copy" class="w-3 h-3"></i>
+                        class="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   <span id="copyUpiText">Copy UPI ID (8897118289@hdfc)</span>
                 </button>
+                <p class="text-[11px] text-slate-500 text-center leading-snug">
+                  On mobile: tap <strong>Save QR Image</strong>, then choose <strong>Upload from Gallery</strong> in GPay, PhonePe, or Paytm.
+                </p>
               </div>
             </div>
 
@@ -398,6 +387,9 @@
         <p class="text-sm text-slate-600 mt-1.5">
           We have received your KVCOM Bangalore Picnic 2026 registration.
         </p>
+        <div id="sheetConfigWarning" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs text-left">
+          <strong>Setup Note:</strong> <code>APPS_SCRIPT_URL</code> is not set in this file yet, so this entry was not sent to Google Sheets.
+        </div>
 
         <div class="mt-6 text-left bg-slate-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 space-y-2.5 text-sm">
           <div class="flex justify-between">
@@ -443,7 +435,7 @@
     const RATES = { adult: 1000, child: 500, kid: 0 };
     const PAYEE_NAME = 'KVCOM Bangalore';
     const PAYEE_UPI = '8897118289@hdfc';
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNQWsKfHNN52bBrqCRpTgK2CFDTf3zoyIhiwIoTq-f9K6rWXYFJC9OLECGdUHV1Vlj/exec';
+    const APPS_SCRIPT_URL = ''; // Paste your deployed Google Apps Script Web App URL here
     let timerInterval = null;
     let remainingSeconds = 300;
 
@@ -554,12 +546,7 @@
     function renderQRCode(amount) {
       const container = document.getElementById('qrContainer');
       container.innerHTML = '';
-      const params = `pa=${encodeURIComponent(PAYEE_UPI)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('KVCOM Bangalore Picnic 2026')}`;
-      const upiUri = `upi://pay?${params}`;
-      document.getElementById('upiIntentBtn').href = upiUri;
-      document.getElementById('gpayBtn').href = `tez://upi/pay?${params}`;
-      document.getElementById('phonepeBtn').href = `phonepe://pay?${params}`;
-      document.getElementById('paytmBtn').href = `paytmmp://pay?${params}`;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(PAYEE_UPI)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('KVCOM Bangalore Picnic 2026')}`;
       if (typeof window.QRCode === 'function') {
         new window.QRCode(container, {
           text: upiUri,
@@ -611,7 +598,7 @@
     }
 
     async function submitToGoogleSheet(payload) {
-      if (!APPS_SCRIPT_URL) return;
+      if (!APPS_SCRIPT_URL) return false;
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
@@ -619,12 +606,19 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
+        return true;
       } catch (err) {
         console.error('Sheet submission error:', err);
+        return false;
       }
     }
 
     async function showConfirmation(data, utr) {
+      const btn = document.getElementById('verifyPaymentBtn');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Saving registration...';
+
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
@@ -632,7 +626,7 @@
       const code = 'KVCOM-2026-' + Math.floor(1000 + Math.random() * 9000);
       const status = data.totalAmount === 0 ? 'Verified' : 'Pending Verification';
 
-      await submitToGoogleSheet({
+      const sent = await submitToGoogleSheet({
         regId: code,
         firstName: data.firstName,
         lastName: data.lastName,
@@ -646,6 +640,9 @@
         status
       });
 
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+      document.getElementById('sheetConfigWarning').classList.toggle('hidden', sent);
       document.getElementById('confRegId').textContent = code;
       document.getElementById('confName').textContent = `${data.firstName} ${data.lastName}`;
       document.getElementById('confMobile').textContent = `+91 ${data.contact}`;
@@ -737,6 +734,19 @@
         document.getElementById('adultsSelect').value = '1';
         calculateTotals();
         setActiveStep(1);
+      });
+
+      document.getElementById('downloadQrBtn').addEventListener('click', () => {
+        const qrImg = document.querySelector('#qrContainer img');
+        const qrCanvas = document.querySelector('#qrContainer canvas');
+        const dataUrl = qrCanvas ? qrCanvas.toDataURL('image/png') : (qrImg ? qrImg.src : null);
+        if (!dataUrl) return;
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = 'kvcom-picnic-upi-qr.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
       });
 
       document.getElementById('copyUpiBtn').addEventListener('click', () => {
