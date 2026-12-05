@@ -435,7 +435,7 @@
     const RATES = { adult: 1000, child: 500, kid: 0 };
     const PAYEE_NAME = 'KVCOM Bangalore';
     const PAYEE_UPI = '8897118289@hdfc';
-    const APPS_SCRIPT_URL = ''; // Paste your deployed Google Apps Script Web App URL here
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNQWsKfHNN52bBrqCRpTgK2CFDTf3zoyIhiwIoTq-f9K6rWXYFJC9OLECGdUHV1Vlj/exec';
     let timerInterval = null;
     let remainingSeconds = 300;
 
@@ -737,12 +737,24 @@
       });
 
       document.getElementById('downloadQrBtn').addEventListener('click', () => {
-        const qrImg = document.querySelector('#qrContainer img');
         const qrCanvas = document.querySelector('#qrContainer canvas');
-        const dataUrl = qrCanvas ? qrCanvas.toDataURL('image/png') : (qrImg ? qrImg.src : null);
-        if (!dataUrl) return;
+        const qrImg = document.querySelector('#qrContainer img');
+        const source = qrCanvas || qrImg;
+        if (!source) return;
+
+        const size = 520;
+        const pad = 48;
+        const out = document.createElement('canvas');
+        out.width = size;
+        out.height = size;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(source, pad, pad, size - pad * 2, size - pad * 2);
+
         const link = document.createElement('a');
-        link.href = dataUrl;
+        link.href = out.toDataURL('image/png');
         link.download = 'kvcom-picnic-upi-qr.png';
         document.body.appendChild(link);
         link.click();
